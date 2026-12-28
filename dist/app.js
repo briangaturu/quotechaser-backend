@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/authRoutes.js";
+import { workspaceRouter } from "./modules/workspace/workspaceRoutes.js";
 export const app = express();
 app.use(helmet());
 app.use(cors({
@@ -19,6 +20,7 @@ app.use("/api/auth", rateLimit({
     legacyHeaders: false
 }));
 app.use("/api/auth", authRouter);
+app.use("/api/workspace", workspaceRouter);
 app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
 });
