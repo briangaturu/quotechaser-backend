@@ -10,10 +10,13 @@ import { workspaceRouter } from "./modules/workspace/workspaceRoutes.js";
 export const app = express();
 
 app.use(helmet());
-app.use(cors({
-  origin: env.CORS_ORIGIN.split(",").map((origin) => origin.trim()),
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: ["https://quotechaser-ap.netlify.app"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/auth", rateLimit({
   windowMs: 15 * 60 * 1000,
